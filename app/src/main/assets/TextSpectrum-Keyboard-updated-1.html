@@ -199,6 +199,19 @@
       display: none; align-items: center; background: #1C1C1E;
       height: 48px; margin: 0 6px 6px; border-radius: 8px; padding: 0 8px;
     }
+    #kb-top-banner .suggestions span + span {
+  border-left: 1px solid rgba(255,255,255,0.15);
+  padding-left: 12px;
+  margin-left: 12px;
+}
+#kb-top-banner .suggestions {
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+#kb-top-banner .suggestions::-webkit-scrollbar {
+  display: none;
+}
     #kb-top-banner.show { display: flex; }
     #kb-top-banner img { width: 36px; height: 36px; object-fit: contain; cursor: pointer; }
     #kb-top-banner .suggestions {
@@ -375,7 +388,7 @@
 }
   </style>
 </head>
-<body onclick="if(!event.target.closest('#kb, #message-input, #send-btn, #expandBtn, #theme-toggle, #kb-prism-icon, #color-matrix, #variants-panel')){document.getElementById('kb').style.display='none'}">
+<body onclick="if(!event.target.closest('#kb, #message-input, #send-btn, #expandBtn, #theme-toggle, #kb-prism-icon, #kb-top-banner, #color-matrix, #variants-panel, #drawer1, #emoji-panel, #stickers-panel, #tools-panel, #clipboard-panel, #settings-panel, #kb-msg-icon, .kb-prism-trigger')){document.getElementById('kb').style.display='none'}">
 
   <!-- TextSpectrum header – rainbow/spectrum icon far left (as in original coding) -->
   <div class="ts-header">
@@ -443,13 +456,11 @@
       <div class="color-square violet" data-color="violet"></div>
     </div>
 
-    <!-- Messaging bar -->
+    <!-- Messaging bar (icon relocated to keyboard bottom row) -->
     <div class="messaging-bar-container" id="messaging-bar">
       <div class="prism-wrapper">
-        <img src="messaging-bar-icon.png" class="prism-icon" id="messaging-bar-icon" alt="Prism"
-             onerror="this.style.display='none'; this.insertAdjacentHTML('afterend','<span id=\'msg-icon-fallback\' style=\'position:absolute;left:10px;font-size:22px;cursor:pointer;z-index:2\'>◈</span>');">
-        <textarea id="message-input" onclick="document.getElementById('kb').style.display='block'" rows="1" placeholder="Type to refract..." autocomplete="off"
-                  inputmode="none" enterkeyhint="send"></textarea>
+        <textarea id="message-input" onclick="document.getElementById('kb').style.display='block';" rows="1" placeholder="Type to refract..." autocomplete="off"
+                  inputmode="none" enterkeyhint="send" style="padding-left: 14px;"></textarea>
       </div>
       <button id="send-btn" onclick="document.getElementById('kb').style.display='none'">Send</button>
     </div>
@@ -457,11 +468,11 @@
     <!-- Special keyboard top banner (hidden by default) -->
     <div id="kb-top-banner">
       <img src="prism-icon.png" id="kb-prism-icon" alt="Prism"
-           onerror="this.outerHTML='<span id=\'kb-prism-icon\' style=\'font-size:24px;padding:0 8px;cursor:pointer;color:#fff\'>◈</span>';">
+           onerror="this.outerHTML='<span id=\'kb-prism-icon\' style=\'font-size:40px;padding:0 8px;cursor:pointer;color:#fff\'>◈</span>';">
       <div class="suggestions">
-        <span>I think</span>
-        <span class="active">that first</span>
-        <span>square is</span>
+        <span></span>
+        <span class="active"></span>
+        <span></span>
       </div>
       <img src="expand-icon.png" id="expandBtn" alt="Expand"
            onerror="this.outerHTML='<span id=\'expandBtn\' style=\'font-size:22px;padding:0 10px;cursor:pointer;color:#fff\'>☰</span>';">
@@ -507,6 +518,11 @@
           <div class="key act del" data-a="del"><span class="b">⌫</span></div>
         </div>
         <div class="bot">
+          <!-- Relocated messaging-bar-icon (far left of bottom row) -->
+          <div class="b kb-prism-trigger" id="kb-msg-icon" style="flex:0 0 42px; background:transparent; padding:0; display:flex; align-items:center; justify-content:center;">
+            <img src="messaging-bar-icon.png" alt="Prism" style="width:38x; height:40px; object-fit:contain; cursor:pointer;"
+                 onerror="this.outerHTML='<span style=\'font-size:22px;cursor:pointer;\'>◈</span>';">
+          </div>
           <div class="b p" id="to2">?123</div>
           <div class="b c" data-c=",">,</div>
           <div class="b c2" id="to4">12<br>34</div>
@@ -553,6 +569,10 @@
           <div class="key act del" data-a="del"><span class="b">⌫</span></div>
         </div>
         <div class="bot">
+          <div class="b kb-prism-trigger" style="flex:0 0 42px; background:transparent; padding:0; display:flex; align-items:center; justify-content:center;">
+            <img src="messaging-bar-icon.png" alt="Prism" style="width:34px; height:34px; object-fit:contain; cursor:pointer;"
+                 onerror="this.outerHTML='<span style=\'font-size:22px;cursor:pointer;\'>◈</span>';">
+          </div>
           <div class="b p" id="to1a">ABC</div>
           <div class="b c" data-c=",">,</div>
           <div class="b c2" id="to4b">12<br>34</div>
@@ -599,6 +619,10 @@
           <div class="key act del" data-a="del"><span class="b">⌫</span></div>
         </div>
         <div class="bot">
+          <div class="b kb-prism-trigger" style="flex:0 0 42px; background:transparent; padding:0; display:flex; align-items:center; justify-content:center;">
+            <img src="messaging-bar-icon.png" alt="Prism" style="width:34px; height:34px; object-fit:contain; cursor:pointer;"
+                 onerror="this.outerHTML='<span style=\'font-size:22px;cursor:pointer;\'>◈</span>';">
+          </div>
           <div class="b p" id="to1d">ABC</div>
           <div class="b c" data-c=",">,</div>
           <div class="b c2" id="to4d">12<br>34</div>
@@ -1664,6 +1688,7 @@ function processOutgoing() {
   attachToneListener(bubble, toneLabel);
 
   messageInput.value = '';
+  updatePredictions('');
   messageInput.style.height = '42px';
   chatStream.scrollTop = chatStream.scrollHeight;
 }
@@ -1798,6 +1823,97 @@ function setupThemeToggler() {
   });
 }
 
+/* ===== Prediction panel (Datamuse) – uses existing #kb-top-banner ===== */
+let predictionTimeout = null;
+const LOCAL_WORDS = [
+"I","I'm","I've","I'll","I'd",
+"the","you","you're","you've","you'll",
+"and","to","of","a","in",
+"is","it's","it","that","that's",
+"for","on","with","are","was",
+"were","have","has","had","don't",
+"can't","won't","didn't","doesn't","isn't",
+"wasn't","weren't","what","when","where",
+"how","why","who","which","about",
+"because","please","thanks","thank","sorry",
+"yes","no","hello","good","morning",
+"today","tomorrow","yesterday","colour","favourite",
+"realise","organise","recognise","centre","theatre",
+"cheque","mum","grey","travelling","cancelled",
+"behaviour","neighbour","honour","first","square",
+"forget","think","this","from","your",
+"yours","mine","ours","just","like",
+"love","need","want","going","get",
+"got","make","take","see","know",
+"come","go","say","said","house"
+];
+async function updatePredictions(text) {
+  const spans = document.querySelectorAll('#kb-top-banner .suggestions span');
+  if (!spans || spans.length === 0) return;
+
+  const words = (text || '').trim().split(/\s+/);
+  const lastWord = words[words.length - 1] || '';
+if (lastWord.length < 1) {
+    // Clear suggestions when not enough letters
+    if (spans[0]) spans[0].textContent = '';
+    if (spans[1]) { spans[1].textContent = ''; spans[1].classList.remove('active'); }
+    if (spans[2]) spans[2].textContent = '';
+    return;
+}
+const lower = lastWord.toLowerCase();
+const local = LOCAL_WORDS.filter(w => w.toLowerCase().startsWith(lower)).slice(0, 3);
+if (local.length > 0) {
+  spans.forEach((s, i) => s.textContent = local[i] || '');
+  return;
+}
+  // Debounce
+  clearTimeout(predictionTimeout);
+  predictionTimeout = setTimeout(async () => {
+    try {
+      const url = `https://api.datamuse.com/words?sp=${encodeURIComponent(lastWord)}*&max=3`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      spans.forEach((span, i) => {
+        span.classList.remove('active');
+        if (data[i] && data[i].word) {
+          span.textContent = data[i].word;
+          if (i === 0) span.classList.add('active');
+        } else {
+          span.textContent = '';
+        }
+      });
+    } catch (err) {
+      // Silent fail – keep previous suggestions
+      console.log('Prediction fetch failed', err);
+    }
+  }, 280);
+}
+
+// Clicking a suggestion inserts it
+document.addEventListener('click', e => {
+  const span = e.target.closest('#kb-top-banner .suggestions span');
+  if (!span || !span.textContent.trim()) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+
+  try { navigator.vibrate(100); } catch(e) {}const current = messageInput.value;
+  const words = current.trim().split(/\s+/);
+  // Replace the last partial word with the suggestion + space
+  if (words.length && current.endsWith(words[words.length - 1])) {
+    const base = current.slice(0, current.length - words[words.length - 1].length);
+
+    // Better: rebuild
+    messageInput.value = base + span.textContent + ' ';
+    messageInput.selectionStart = messageInput.selectionEnd = messageInput.value.length;
+    messageInput.dispatchEvent(new Event('input', { bubbles: true }));
+    updatePredictions(messageInput.value);
+  } else {
+    messageInput.value = current + span.textContent + ' ';
+  }
+});
+
 /* ===== Banner toggle ===== */
 function setupBannerToggle() {
   function showKbBanner() {
@@ -1807,17 +1923,16 @@ function setupBannerToggle() {
     kbTopBanner.classList.remove('show');
   }
 
-  // Messaging bar icon / fallback
-  const icon = document.getElementById('messaging-bar-icon') || document.getElementById('msg-icon-fallback');
-  if (icon) {
-    icon.addEventListener('click', e => {
+  // Messaging-bar-icon on keyboard bottom row opens the prediction / menu bar
+  document.addEventListener('click', e => {
+    if (e.target.closest('.kb-prism-trigger')) {
       e.preventDefault();
       e.stopPropagation();
       showKbBanner();
-    });
-  }
+    }
+  });
 
-  // Prism icon inside the banner
+  // Prism icon inside the banner closes it
   document.addEventListener('click', e => {
     if (e.target && (e.target.id === 'kb-prism-icon' || e.target.closest('#kb-prism-icon'))) {
       e.preventDefault();
@@ -1840,7 +1955,19 @@ function setCaps() {
   });
 }
 
+/* ===== Native Android IME Bridge ===== */
+const Native = (typeof AndroidKeyboard !== 'undefined' && AndroidKeyboard) ||
+               (typeof Android !== 'undefined' && Android) ||
+               null;
+
 function insertText(t) {
+  // Prefer native bridge when running as real system keyboard
+  if (Native && typeof Native.sendKey === 'function') {
+    Native.sendKey(String(t));
+    // Also update local textarea so prediction + UI stay in sync
+  }
+
+  // Always keep the local textarea updated (required by existing setup)
   const start = messageInput.selectionStart || 0;
   const end = messageInput.selectionEnd || 0;
   const val = messageInput.value;
@@ -1848,9 +1975,17 @@ function insertText(t) {
   messageInput.selectionStart = messageInput.selectionEnd = start + t.length;
   messageInput.focus();
   messageInput.dispatchEvent(new Event('input', { bubbles: true }));
+
+  // Update predictions
+  updatePredictions(messageInput.value);
 }
 
 function deleteText() {
+  if (Native && typeof Native.deleteKey === 'function') {
+    Native.deleteKey();
+  }
+
+  // Always keep the local textarea updated
   const start = messageInput.selectionStart || 0;
   const end = messageInput.selectionEnd || 0;
   if (start === end && start > 0) {
@@ -1862,6 +1997,8 @@ function deleteText() {
   }
   messageInput.focus();
   messageInput.dispatchEvent(new Event('input', { bubbles: true }));
+
+  updatePredictions(messageInput.value);
 }
 
 function setupCustomKeyboard() {
@@ -1874,6 +2011,9 @@ function setupCustomKeyboard() {
   });
 
   kb.addEventListener('touchstart', e => {
+    // Ignore the prism / messaging-bar icon (handled on touchend)
+    if (e.target.closest('.kb-prism-trigger')) return;
+
     const k = e.target.closest('.key, .lp div, .b');
     if (!k) return;
 
@@ -1894,6 +2034,15 @@ function setupCustomKeyboard() {
   }, { passive: false });
 
   kb.addEventListener('touchend', e => {
+    // Prism / messaging-bar-icon on bottom row → open the prediction / menu bar
+    if (e.target.closest('.kb-prism-trigger')) {
+      e.preventDefault();
+      e.stopPropagation();
+      const banner = document.getElementById('kb-top-banner');
+      if (banner) banner.classList.add('show');
+      return;
+    }
+
     const k = e.target.closest('.key, .lp div, .b');
     if (!k) return;
     e.preventDefault();
@@ -1921,8 +2070,13 @@ function setupCustomKeyboard() {
 
     if (k.dataset && k.dataset.a === 'del') return;
     if (k.dataset && k.dataset.a === 'enter') {
-      // Return key inserts a new line – it does NOT send the message
-      insertText('\n');
+      // Enter key must NEVER send the message.
+      // Prefer native enterKey when running as system IME, otherwise insert newline.
+      if (Native && typeof Native.enterKey === 'function') {
+        Native.enterKey();
+      } else {
+        insertText('\n');
+      }
       return;
     }
 
