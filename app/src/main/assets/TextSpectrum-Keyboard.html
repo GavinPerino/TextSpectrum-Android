@@ -1570,12 +1570,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupMessageRouter();
   setupBannerToggle();
   setupCustomKeyboard();
-
-  injectMockHistoryNode("Yesterday", "17:59", "Valerie", "Hello 👋", "#4cd964", "Peaceful");
-  injectMockHistoryNode("Yesterday", "17:59", "Valerie", "Hoe gaan dit daar vandag", "#4cd964", "Peaceful");
-  injectMockHistoryNode("Yesterday", "18:03", "You", "Hello Valerie. Moeg, het beton vloer gegooi vandag", "#cc7700", "Family Love");
-  injectMockHistoryNode("Today", "09:22", "Valerie", "Goeie môre", "#4cd964", "Peaceful");
-});
+  });
 function verifyAndAppendDateHeader(dateStr) {
   if (lastRenderedDateStr !== dateStr) {
     const divider = document.createElement('div');
