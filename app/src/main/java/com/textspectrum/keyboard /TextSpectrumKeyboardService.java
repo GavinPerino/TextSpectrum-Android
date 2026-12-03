@@ -16,7 +16,7 @@ public class TextSpectrumKeyboardService extends InputMethodService {
     @Override
     public View onCreateInputView() {
         webView = new WebView(this);
-        webView.setLayoutParams(new android.widget.LinearLayout.LayoutParams(-1, 800));
+        webView.setLayoutParams(new android.widget.FrameLayout.LayoutParams(-1, 800));
 webView.setBackgroundColor(0xFF111111);
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
