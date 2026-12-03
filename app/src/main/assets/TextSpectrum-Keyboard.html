@@ -390,18 +390,6 @@
 </head>
 <body onclick="if(!event.target.closest('#kb, #message-input, #send-btn, #expandBtn, #theme-toggle, #kb-prism-icon, #kb-top-banner, #color-matrix, #variants-panel, #drawer1, #emoji-panel, #stickers-panel, #tools-panel, #clipboard-panel, #settings-panel, #kb-msg-icon, .kb-prism-trigger')){document.getElementById('kb').style.display='none'}">
 
-  <!-- TextSpectrum header – rainbow/spectrum icon far left (as in original coding) -->
-  <div class="ts-header">
-    <button id="menu-btn" style="background:none;border:none;padding:0;cursor:pointer;display:flex;align-items:center;">
-      <img src="spectrum.png" alt="Spectrum" style="width:44px;height:30px;border-radius:5px;object-fit:contain;"
-           onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:22px;color:var(--text-main)\'>🌈</span>';">
-    </button>
-    <span class="title">TextSpectrum™</span>
-    <button id="theme-toggle" class="theme-btn" title="Toggle theme">
-  <img src="theme-toggle-icon.png" alt="" style="width:32px;height:32px">
-</button>
-  </div>
-
   <!-- Chat stream -->
   <div class="chat-stream" id="chat-stream"></div>
 
@@ -440,11 +428,30 @@
     <div class="search-results-header" id="results-count-label">Select a tone above</div>
     <div id="search-results" class="search-results-list"></div>
   </div>
-
+  <!-- Messaging bar (icon relocated to keyboard bottom row) -->
+    <div class="messaging-bar-container" id="messaging-bar">
+      <div class="prism-wrapper">
+        <textarea id="message-input" onclick="document.getElementById('kb').style.display='block';" rows="1" placeholder="Type to refract..." autocomplete="off"
+                  inputmode="none" enterkeyhint="send" style="padding-left: 14px;"></textarea>
+      </div>
+      <button id="send-btn" onclick="document.getElementById('kb').style.display='none'">Send</button>
+    </div>
   <!-- BOTTOM -->
   <div class="bottom-area">
 
-    <!-- Colour matrix ABOVE the messaging bar (not on top of screen) -->
+  <!-- TextSpectrum header – rainbow/spectrum icon far left (as in original coding) -->
+  <div class="ts-header">
+    <button id="menu-btn" style="background:none;border:none;padding:0;cursor:pointer;display:flex;align-items:center;">
+      <img src="spectrum.png" alt="Spectrum" style="width:44px;height:30px;border-radius:5px;object-fit:contain;"
+           onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:22px;color:var(--text-main)\'>🌈</span>';">
+    </button>
+    <span class="title">TextSpectrum™</span>
+    <button id="theme-toggle" class="theme-btn" title="Toggle theme">
+  <img src="theme-toggle-icon.png" alt="" style="width:32px;height:32px">
+</button>
+  </div>
+
+    <!-- Colour matrix below header-->
     <div class="color-matrix-bar" id="color-matrix">
       <div class="color-square default-clear" data-color="default"></div>
       <div class="color-square red" data-color="red"></div>
@@ -456,14 +463,7 @@
       <div class="color-square violet" data-color="violet"></div>
     </div>
 
-    <!-- Messaging bar (icon relocated to keyboard bottom row) -->
-    <div class="messaging-bar-container" id="messaging-bar">
-      <div class="prism-wrapper">
-        <textarea id="message-input" onclick="document.getElementById('kb').style.display='block';" rows="1" placeholder="Type to refract..." autocomplete="off"
-                  inputmode="none" enterkeyhint="send" style="padding-left: 14px;"></textarea>
-      </div>
-      <button id="send-btn" onclick="document.getElementById('kb').style.display='none'">Send</button>
-    </div>
+  
 
     <!-- Special keyboard top banner (hidden by default) -->
     <div id="kb-top-banner">
@@ -1570,9 +1570,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupMessageRouter();
   setupBannerToggle();
   setupCustomKeyboard();
-  if (Native) {
-  document.getElementById('kb').style.display = 'block';
-}
   });
 function verifyAndAppendDateHeader(dateStr) {
   if (lastRenderedDateStr !== dateStr) {
