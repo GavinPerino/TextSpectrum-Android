@@ -1,8 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <link rel="manifest" href="manifest.json">
   <meta charset="UTF-8">
+     <script>
+     // Hybrid: only load PWA manifest on web, NOT in keyboard WebView
+     if (!window.AndroidInterface && !location.href.includes('android_asset')) {
+       var m = document.createElement('link');
+       m.rel = 'manifest';
+       m.href = 'manifest.json';
+       document.head.appendChild(m);
+     }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>TextSpectrum + Keyboard</title>
   <style>
